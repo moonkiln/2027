@@ -110,15 +110,19 @@ function showPlaying() {
 }
 for (const type of ['play', 'playing', 'pause']) player.addEventListener(type, showPlaying);
 player.addEventListener('ended', () => playTrack('vigil'));
+player.addEventListener('playing', preload);
 function playTrack(name) {
   track = name;
   player.src = tracks[name];
   player.loop = name === 'vigil';
   if (playing) player.play().catch(showPlaying);
 }
-// 提前把两首都下载好，零点那一下不等网络
+// 守夜曲响起后再预下载零点那首，免得两边抢带宽；零点那一下就不用等网络
+let preloaded = false;
 function preload() {
-  for (const name of Object.keys(tracks)) {
+  if (preloaded) return;
+  preloaded = true;
+  for (const name of ['midnight']) {
     fetch(tracks[name]).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) tracks[name] = URL.createObjectURL(new Blob([b], { type: 'audio/mp4' })); }).catch(() => {});
   }
 }
@@ -200,7 +204,6 @@ $('start').addEventListener('click', () => {
     fx = new Synth(new (window.AudioContext || window.webkitAudioContext)());
     fx.ctx.resume().catch(() => {});
   } catch { /* 没有音效也不影响音乐 */ }
-  preload();
   setRehearsal();
   setTimeout(() => $('hint').classList.add('show'), 2600);
   setTimeout(() => $('hint').classList.remove('show'), 9000);
