@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/kiln/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=app.js && node tools/stamp.mjs",
+    "build": "esbuild src/liquid/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=app.js && node tools/stamp.mjs",
     "render-music": "node tools/render-music.mjs src/newyear/score.js music"
   },
   "devDependencies": {
