@@ -3,24 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>新年快乐 · 2027</title>
-<meta name="description" content="一起倒数到 2027。">
-<meta name="theme-color" content="#a30a10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9141a'/%3E%3Cpath d='M9 9h14l-7 15' fill='none' stroke='%23fff1e2' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0800155943">
+<title>开窑 · 2027</title>
+<meta name="description" content="2026 年的最后一夜，窑里烧着一轮瓷月亮，零点开窑。">
+<meta name="theme-color" content="#120504">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23170604'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff8a3c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mashan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0b4831d875">
 </head>
 <body class="waiting">
-<canvas id="scene" aria-label="液态金属的倒计时数字"></canvas>
+<canvas id="scene" aria-label="窑火中的一轮瓷月亮"></canvas>
+
 <h1 id="headline"></h1>
+<div id="time" aria-hidden="true"></div>
+<div id="count" aria-hidden="true"></div>
 <p id="timer" class="unseen" role="status"></p>
-<button id="start" type="button">一起倒数</button>
+<p id="note" aria-live="polite"></p>
+
+<button id="start" type="button">守到零点</button>
+
+<form id="write" hidden>
+  <label for="text" id="write-label">把一件旧事投进窑里</label>
+  <div><input id="text" autocomplete="off" enterkeyhint="send"><button type="submit" id="send">投进去</button></div>
+</form>
+
 <nav aria-label="控制">
   <button id="play" type="button">暂停音乐</button>
-  <button id="look" type="button">换个颜色</button>
-  <button id="rehearse" type="button">先看零点</button>
+  <button id="pen" type="button" aria-expanded="false" aria-controls="write">投一件旧事</button>
+  <button id="glaze" type="button">换一种釉</button>
+  <button id="rehearse" type="button">先看开窑</button>
 </nav>
+
 <p class="fallback" hidden>当前浏览器无法显示这个画面，请换新版浏览器打开。</p>
-<script type="module" src="app.js?v=d13a27c55c"></script>
+<script type="module" src="app.js?v=1a3ad82de5"></script>
 </body>
 </html>
