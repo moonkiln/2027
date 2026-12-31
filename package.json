@@ -1,0 +1,13 @@
+{
+  "name": "new-year-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/newyear/main.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=app.js && node tools/stamp.mjs",
+    "render-music": "node tools/render-music.mjs src/newyear/score.js music"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.188.0"
+  }
+}
